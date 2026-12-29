@@ -134,3 +134,8 @@ it('reads no bare text in the folded body of closed details, and reads it once t
   const footnote = await observe(`<div>Fees apply <details ${inline}><summary ${inline}>[1]</summary>Waived for members.</details> today.</div>`);
   expect(footnote[0]!.text).toBe('Fees apply [1] today.');
 });
+
+it('reads the masks that -webkit-text-security paints, not the characters it hides', async () => {
+  const nodes = await observe('<p>Member <span data-testid="m" style="-webkit-text-security: disc">AB123456</span></p>');
+  expect(lines(nodes)).toEqual(['Member ••••••••', '••••••••']);
+});
